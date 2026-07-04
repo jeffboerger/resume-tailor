@@ -40,7 +40,13 @@ def extract_text(path: Path) -> str:
             with pdfplumber.open(str(path)) as pdf:
                 return " ".join((page.extract_text() or "") for page in pdf.pages)
         if suffix in (".txt", ".md"):
-            return path.read_text(errors="replace")
+            text = path.read_text(errors="replace")
+            # skip the metadata header block save_jds prepends (KEY: value lines)
+            lines = text.split("\n")
+            i = 0
+            while i < len(lines) and re.match(r"^[A-Z]+:\s", lines[i]):
+                i += 1
+            return "\n".join(lines[i:])
     except Exception as e:
         print(f"  ! skipped {path.name}: {e}", file=sys.stderr)
     return ""
@@ -95,6 +101,7 @@ help ensure ensures develop developing based day support supports
 build builds building maintain maintains maintained maintaining design designs
 designing designed create creates creating creating similar clearly complete
 accurate reliable various multiple ideal deep hands-on hands
+mdash nbsp ndash amp rsquo lsquo ldquo rdquo hellip bull
 race color religion sex gender orientation identity veteran disability
 national origin age law employer applicable committed diverse qualified
 compensation dental medical vision paid annual salary bonus insurance
