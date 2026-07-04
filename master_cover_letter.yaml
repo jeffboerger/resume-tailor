@@ -1,0 +1,117 @@
+# ============================================================
+# MASTER COVER LETTER — narrative blocks, selected per-JD
+# Same rule as the resume bank: everything here must be TRUE.
+# The engine picks an opener by role family, the 2 best-matching
+# proof blocks by tags, and a closer. One [BRACKETED] slot is
+# always left for you — that 60 seconds of specificity is what
+# separates this from AI slop. Never send with brackets intact.
+# ============================================================
+
+greeting: "Dear {company} Hiring Team,"
+
+# ---- Openers: picked by role family (like resume summaries) ----
+openers:
+  data_engineer: >
+    I'm writing to apply for the {role} position at {company}. I'm a Computer
+    Science graduate and business operator making a deliberate transition into
+    data engineering — and I've spent the transition building the way engineers
+    actually work: production pipelines on Snowflake, dbt, and Airflow, running
+    on real business data, in service of decisions that had real money behind
+    them.
+  data_analyst: >
+    I'm writing to apply for the {role} position at {company}. Before I wrote a
+    line of SQL professionally, I was the stakeholder analytics is built for —
+    I co-founded and ran businesses where the dashboards, KPI reports, and
+    revenue models were mine to build and mine to act on. That double
+    perspective is what I bring to analyst work.
+  swe: >
+    I'm writing to apply for the {role} position at {company}. I'm a CS
+    graduate who builds software that real operations depend on daily — internal
+    tools, automation, and data-backed applications for businesses I've
+    co-owned and operated.
+
+# ---- Personalization slot: ALWAYS included, never auto-filled ----
+why_company_slot: >
+  [WHY THIS COMPANY — 1-2 specific sentences. Name a product, a data
+  challenge, a team, or a mission reason. This is the sentence a recruiter
+  can't get from anyone else's letter. 60 seconds. Do it.]
+
+# ---- Proof blocks: engine ranks by tag match vs JD, includes top 2 ----
+proof_blocks:
+  - name: operator_automation
+    tags: [python, automation, etl, web scraping, business intelligence,
+           revenue growth, kpi, reporting, excel, stakeholder management]
+    text: >
+      As General Manager of Freedom Fun USA, I grew regional revenue from $30K
+      to $120K while automating the operational data work around it — a Python
+      tool that scrapes our booking platform and turned 3-5 hour manual
+      commission reconciliations into a 5-minute run, and KPI reporting I
+      presented directly to our CEO and President. I didn't learn data work
+      from tutorials; I learned it because my business needed it.
+
+  - name: clinic_pipeline
+    tags: [etl, postgresql, dbt, data pipeline, data modeling, streamlit,
+           data quality, statistical analysis, sql, supabase, healthcare]
+    text: >
+      My strongest portfolio piece is an end-to-end pipeline built on nine
+      years of real financial data from a chiropractic clinic I co-founded:
+      Python ETL into PostgreSQL/Supabase, a dbt transformation layer, and a
+      live Streamlit dashboard covering $1.3M in revenue. Working with data I
+      owned meant confronting the messy parts — a $9,645 single-day outlier I
+      traced to a non-recurring bulk payment before it distorted our
+      benchmarks — the kind of data-quality judgment that only comes from
+      caring about the answer.
+
+  - name: modern_stack
+    tags: [airflow, snowflake, dbt, data warehousing, orchestration, rest api,
+           time series, real-time, cloud, data ingestion]
+    text: >
+      To prove myself on the modern stack, I built a real-time pipeline
+      ingesting live wait-time data from all four Walt Disney World parks —
+      Airflow orchestrating hourly loads into a Snowflake warehouse, dbt
+      staging and mart models, and a Streamlit dashboard querying it live.
+      It runs every hour of every day, which taught me more about idempotency,
+      late data, and monitoring than any course could.
+
+  - name: compliance_healthcare
+    tags: [hipaa, compliance, audit, data security, data privacy, ehr,
+           access control, data governance, healthcare]
+    text: >
+      I've also operated under real compliance obligations: at the clinic I
+      co-founded, I administered the EHR system — user authentication, access
+      control, HIPAA-compliant data handling — and migrated patient records
+      from paper to digital without a privacy incident. Regulated-data
+      discipline isn't abstract to me; I've been the person accountable for it.
+
+  - name: research_scale
+    tags: [research, anomaly detection, big data, algorithms, sql,
+           data visualization, machine learning, performance analysis]
+    text: >
+      At Brookhaven National Laboratory, I was the sole undergraduate on a
+      supercomputing performance research team — parsing deeply nested
+      provenance data, applying hashing to track execution paths at scale, and
+      building visualizations that collaborators adopted within a $2.3 billion
+      Department of Energy grant initiative. I've seen what data work looks
+      like at national-lab scale and I want more of it.
+
+# ---- Closers ----
+closers:
+  local: >
+    I'm relocating to Central Florida this year and {company} is exactly the
+    kind of organization I'm making the move for. I'd welcome the chance to
+    talk about how my mix of engineering skills and operating experience can
+    contribute to your team. Thank you for your consideration.
+  default: >
+    I'd welcome the chance to talk about how my mix of engineering skills and
+    hands-on operating experience can contribute to {company}. Thank you for
+    your consideration.
+
+# Companies/locations that trigger the 'local' closer
+local_keywords: [orlando, tampa, lakeland, florida, "lake buena vista",
+                 disney, universal, adventhealth, publix, darden, jabil,
+                 raymond james, moffitt, baycare]
+
+signature: |
+  Sincerely,
+  Jeff Boerger
+  jeff.boerger.co | linkedin.com/in/jeffjboerger | github.com/jeffboerger

@@ -1,0 +1,251 @@
+# ============================================================
+# MASTER RESUME — single source of truth
+# Every bullet here must be TRUE. The engine never invents
+# content; it only selects, reorders, and emphasizes.
+#
+# tags: keywords this bullet demonstrates (lowercase, must
+#       align with keyword_finder corpus terms where possible)
+# ============================================================
+
+contact:
+  name: [Your Name]
+  phone: "[Your Number]"        # fill in once, used in every output
+  email: "[Your Email]"
+  linkedin: [Your Linkedin]
+  website: [Your Website]
+  github: [Your Github]
+
+# Headline is assembled per-job: "Data Engineer — " + top matched skills
+headline_base: Data Engineer
+headline_skills_pool:          # only skills you actually have; engine picks top 5 by JD relevance
+  - Snowflake
+  - dbt
+  - Apache Airflow
+  - Python
+  - SQL
+  - ETL
+  - PostgreSQL
+  - Streamlit
+  - Tableau
+  - Power BI
+  - BigQuery
+  - Data Modeling
+  - Data Warehousing
+
+# Summary variants — engine picks the one matching the role family,
+# then appends a keyword sentence built from true skills found in the JD.
+summaries:
+  data_engineer: >
+    Data Engineer with a BS in Computer Science and hands-on experience designing
+    end-to-end ETL data pipelines, building cloud data infrastructure on Snowflake,
+    orchestrating workflows with Apache Airflow, and deploying interactive analytics
+    dashboards on real-world business data. Former business co-founder and current
+    franchise operator — brings operator-side judgment on what data is actually
+    used for, beyond the build.
+  data_analyst: >
+    Data Analyst with a BS in Computer Science and hands-on experience turning
+    real-world business data into decisions — statistical analysis, interactive
+    dashboards (Streamlit, Tableau, Power BI), and SQL modeling on cloud warehouses.
+    Former business co-founder and current franchise operator — has been the
+    stakeholder the dashboards are built for, not just the builder.
+  swe: >
+    Software Engineer with a BS in Computer Science building production Python
+    tooling — web scrapers, CLI applications, Flask/React internal tools, and
+    data-backed web apps. Former business co-founder and current franchise
+    operator — ships software that real operations depend on daily.
+
+skills:
+  Languages: [Python, SQL, R Programming, Bash]
+  Libraries: [Pandas, NumPy, Matplotlib, Seaborn, Plotly, Scikit-learn, SQLAlchemy, Requests, BeautifulSoup4]
+  Data Engineering: [Apache Airflow, Snowflake, dbt, ETL/ELT Pipelines, PostgreSQL, SQLite, Data Modeling, Data Warehousing]
+  Tools and Platforms: [Git, GitHub, Streamlit, Power BI, Jupyter, VS Code, Microsoft Office (Excel, PowerPoint, Word), Tableau]
+
+experience:
+  - title: General Manager
+    org: Freedom Fun USA
+    location: Houston, TX
+    dates: Aug 2024 - Present
+    min_bullets: 3            # never drop below this many
+    bullets:
+      - text: >
+          Reduced monthly commission reconciliations from 3-5 hours per location to
+          under 5 minutes by building a Python automation tool that scrapes live
+          transaction data from the ERS booking platform via BeautifulSoup4, applies
+          split-commission rules and non-commissionable exclusions per company policy,
+          and exports formatted Excel, PDF, and CSV reports — designed for
+          multi-location scalability across franchise operators
+        tags: [python, automation, web scraping, beautifulsoup, excel, etl, data extraction, reporting]
+      - text: >
+          Grew regional franchise revenue 300% from $30K to $120K by analyzing customer
+          demand patterns, identifying seasonal trends, and executing targeted sales
+          strategies
+        tags: [data analysis, trend analysis, revenue growth, business intelligence, forecasting]
+      - text: >
+          Reduced emergency escalations to management by designing training protocols
+          and operational checklists, leading a team across scheduling, training, and
+          daily warehouse operations
+        tags: [leadership, team management, process improvement, documentation]
+      - text: >
+          Eliminated manual payroll errors and reduced scheduling overhead by building
+          Excel-based operational reporting systems for timesheets, scheduling, and
+          commission tracking across the franchise
+        tags: [excel, reporting, automation, data quality, operations]
+
+  - title: Undergraduate Data Analytics Researcher
+    org: Brookhaven National Laboratory
+    location: Upton, NY
+    dates: Jun 2023 - Aug 2023
+    min_bullets: 3
+    bullets:
+      - text: >
+          Delivered anomaly detection analysis as the sole undergraduate on a
+          supercomputing performance research team by parsing deeply nested JSON
+          provenance data using recursive traversal algorithms — extracting call stack
+          sequences, execution runtimes, and outlier severity scores across thousands
+          of function entries
+        tags: [anomaly detection, json, python, data parsing, algorithms, research]
+      - text: >
+          Enabled multi-dimensional anomaly pattern recognition by developing Plotly
+          visualizations — sunburst charts mapping call stack hierarchies by severity,
+          violin plots of execution time distributions across compute ranks, and
+          scatter plots correlating hashed call paths with normalized anomaly scores
+        tags: [plotly, data visualization, python, statistical analysis]
+      - text: >
+          Accelerated pattern-based anomaly detection across high-volume supercomputer
+          run data by applying SHA-256 hashing to call stack sequences to identify and
+          track unique execution paths
+        tags: [algorithms, big data, python, performance optimization]
+      - text: >
+          Presented findings and visualizations in a CRA-CERP research poster
+          co-authored with the research team — the capstone deliverable of the summer
+          performance research program
+        tags: [communication, presentation, research, collaboration]
+
+  - title: Clinic Manager and Co-founder
+    org: Body Traxx Chiropractic
+    location: Pflugerville, TX
+    dates: Nov 2016 - Feb 2020
+    min_bullets: 2
+    bullets:
+      - text: >
+          Grew Body Traxx Chiropractic from a two-person startup to a three-person
+          practice by co-founding the clinic and managing patient scheduling, billing
+          workflows, and staff coordination — systematized operations to the point of
+          making own role obsolete
+        tags: [entrepreneurship, operations, process improvement, healthcare]
+      - text: >
+          Protected patient data integrity across all billing and medical records by
+          administering the ChiroTouch EHR system including user authentication, access
+          control, and HIPAA-compliant data security
+        tags: [hipaa, data security, ehr, healthcare, access control, data integrity, compliance]
+
+education:
+  degree: Bachelor of Science in Computer Science
+  school: Texas State University, San Marcos TX
+  date: Dec 2023
+  coursework: >
+    Data Structures and Algorithms, Introduction to Machine Learning, Software
+    Engineering, Introduction to Probability and Statistics
+  certifications: >
+    Google Business Intelligence (May 2024), Google Advanced Data Analytics (Mar 2024),
+    Google Data Analytics (Feb 2024)
+
+# Projects are RANKED per-job by tag overlap with the JD.
+# max_projects controls how many make the cut (keeps resume to 2 pages).
+max_projects: 3
+
+projects:
+  - name: Clinic Revenue Pipeline
+    label: Personal Project
+    dates: Aug 2024 - Present
+    bullets:
+      - text: >
+          Engineered a Python ETL data pipeline extracting, cleaning, and loading 9
+          years of multi-source Excel data (3,287 rows) into PostgreSQL and Supabase -
+          modular architecture with single-responsibility functions and a dbt
+          transformation layer producing staging and mart models
+        tags: [python, etl, postgresql, supabase, dbt, data pipeline, data cleaning, data modeling]
+      - text: >
+          Iterated on data pipeline architecture over multiple agile development
+          cycles - progressively migrating from SQLite to PostgreSQL to Supabase cloud,
+          refactoring transformation logic, and expanding the dbt model layer as data
+          complexity grew
+        tags: [agile, sqlite, postgresql, cloud migration, dbt, refactoring]
+      - text: >
+          Quantified COVID impact on subscription revenue through statistical modeling
+          and Exploratory Data Analysis (EDA) - discovered only a 6% revenue decline in
+          2020, validating the stickiness of the subscription model
+        tags: [statistical analysis, eda, python, business intelligence]
+      - text: >
+          Identified and traced a $9,645 single-day revenue outlier to a non-recurring
+          bulk payment, preventing distortion of operational revenue benchmarks
+        tags: [data quality, outlier detection, data analysis]
+      - text: >
+          Deployed interactive Streamlit dashboard connected to Supabase cloud
+          database - visualizing $1.3M in revenue across 9 years with KPI metrics, YoY
+          growth, billing cycle pattern analysis, and dynamic year filtering
+        tags: [streamlit, dashboards, supabase, kpi, data visualization]
+
+  - name: Theme Park Analytics Pipeline
+    label: Personal Project
+    dates: Apr 2026 - Present
+    bullets:
+      - text: >
+          Engineered a real-time data pipeline ingesting live ride wait times across
+          all four Walt Disney World parks via the ThemeParks.wiki REST API - capturing
+          standby waits, Lightning Lane status, and hourly forecasted wait times per
+          attraction
+        tags: [rest api, data ingestion, real-time, python, data pipeline]
+      - text: >
+          Orchestrated hourly data ingestion using Apache Airflow on a cron schedule,
+          loading raw snapshots into a Snowflake cloud data warehouse with a
+          timestamped time series architecture enabling trend analysis across hours,
+          days, and attractions
+        tags: [airflow, snowflake, orchestration, data warehousing, time series, cron]
+      - text: >
+          Built a dbt transformation layer with staging models cleaning raw API data
+          and mart models aggregating average, max, and min wait times over rolling
+          24-hour windows by park and by ride
+        tags: [dbt, data transformation, data modeling, sql]
+      - text: >
+          Evaluated Power BI integration with Snowflake for enterprise BI reporting —
+          documented free-tier limitations that informed the architectural decision to
+          standardize on Streamlit for the visualization layer
+        tags: [power bi, snowflake, business intelligence, architecture]
+      - text: >
+          Deployed interactive Streamlit dashboard querying Snowflake directly -
+          visualizing real-time park comparisons, ride-level wait trends, and Lightning
+          Lane availability across Walt Disney World
+        tags: [streamlit, snowflake, dashboards, data visualization]
+
+  - name: Resume Keyword Analyzer
+    label: Personal Project
+    dates: Jun 2024 - Present
+    bullets:
+      - text: >
+          Built a Python Natural Language Processing (NLP) tool scoring
+          resume-to-job-description alignment using fuzzy string matching, set-based
+          keyword comparison, and percentage gap scoring - supports .txt, .docx, and
+          .pdf resume uploads
+        tags: [nlp, python, fuzzy matching, text processing]
+      - text: >
+          Implemented multi-source job description ingestion supporting local file
+          upload and live URL scraping via Requests and BeautifulSoup4 - enabling
+          real-time analysis against any publicly posted job listing
+        tags: [web scraping, beautifulsoup, requests, python, data ingestion]
+      - text: >
+          Curated role-specific keyword datasets from real 2026 job postings for Data
+          Engineer, Data Analyst, and SWE roles; deployed as a live Streamlit web app;
+          actively used to optimize own job applications
+        tags: [streamlit, data curation, deployment, nlp]
+
+  - name: Algo-Trading Signal Pipeline
+    label: Personal Project
+    dates: 2026 - Present
+    bullets:
+      - text: >
+          Built an end-to-end ML signal pipeline ingesting market data via yfinance
+          into BigQuery with dbt transformations - engineered features feeding XGBoost
+          and Random Forest classifiers achieving 45% directional signal accuracy
+          across 13 tickers
+        tags: [machine learning, bigquery, dbt, xgboost, random forest, python, feature engineering, ml pipeline]

@@ -1,0 +1,8 @@
+pyyaml>=6.0
+python-docx>=1.1
+rapidfuzz>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+
+# optional — PDF export via MS Word if LibreOffice isn't installed
+# docx2pdf>=0.1.8
