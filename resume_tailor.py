@@ -61,7 +61,7 @@ CATEGORY_WEIGHTS = {
 DEFAULT_WEIGHT = 1.0
 
 # Short/ambiguous tokens that only count as exact word-boundary matches.
-NOISE = {"or", "ar", "rn", "pr", "ui", "os", "gui", "c", "r", "e",
+NOISE = {"or", "ar", "rn", "pr", "ui", "os", "gui", "c", "r", "e", "go",
          "lan", "flex", "art", "creative", "abuse"}
 
 
@@ -285,6 +285,83 @@ def tailor(master: dict, jd_kw: dict[str, float], role: str) -> dict:
     return out
 
 
+
+# ---------------------------------------------------------------------------
+# Page budget — simulate rendered height, enforce a page cap by trimming
+# ---------------------------------------------------------------------------
+# Calibri line heights (pt) at the resume's font sizes; usable page = 720pt
+# (11in - 2*0.5in margins). Chars/line measured empirically from renders.
+PAGE_PT = 720.0
+LH = {"body": 14.0, "heading": 15.0, "name": 24.0, "dates": 13.2}
+CHARS_BODY, CHARS_BULLET = 105, 98
+import math
+
+def _lines(text, width):
+    return max(1, math.ceil(len(re.sub(r"\s+", " ", text).strip()) / width))
+
+def _bullet_h(text):
+    return _lines(text, CHARS_BULLET) * LH["body"] + 2   # 2pt space_after
+
+def _job_block_h(job):
+    h = LH["body"] + 0 + LH["dates"] + 2                  # title + dates
+    return h + sum(_bullet_h(b["text"]) for b in job["bullets"])
+
+def _blocks(t):
+    """Atomic layout blocks (heading glue + keep-together), mirroring write_docx."""
+    header = LH["name"] + 1 + LH["dates"] + 4 + LH["heading"] + 6
+    blocks = [("header", header)]
+    blocks.append(("summary", LH["heading"] + 3 + _lines(t["summary"], CHARS_BODY) * LH["body"] + 6))
+    skills_h = LH["heading"] + 3 + sum(
+        _lines(f"{g}: " + ", ".join(items), CHARS_BODY) * LH["body"] + 1
+        for g, items in t["skills"].items()) + 5
+    blocks.append(("skills", skills_h))
+    for i, job in enumerate(t["experience"]):
+        h = _job_block_h(job) + (LH["heading"] + 3 if i == 0 else 0)
+        blocks.append((f"exp:{job['org']}", h))
+    for i, proj in enumerate(t["projects"]):
+        h = _job_block_h(proj) + (LH["heading"] + 3 if i == 0 else 0)
+        blocks.append((f"proj:{proj['name']}", h))
+    e = t["education"]
+    edu = (LH["heading"] + 3 + LH["body"] + LH["dates"] + 2
+           + _lines("Relevant coursework: " + e["coursework"], CHARS_BODY) * LH["body"] + 2
+           + _lines("Certifications: " + e["certifications"], CHARS_BODY) * LH["body"])
+    blocks.append(("education", edu))
+    return blocks
+
+def simulate_pages(t):
+    """Fill pages block-by-block the way keep_with_next forces Word to."""
+    pages, cursor = 1, 0.0
+    for _, h in _blocks(t):
+        if cursor + h > PAGE_PT and cursor > 0:
+            pages += 1
+            cursor = 0.0
+        cursor += h
+    return pages, cursor
+
+def enforce_page_budget(t, jd_kw, max_pages=2):
+    """Drop lowest-relevance bullets (respecting floors) until it fits."""
+    t["trimmed"] = []
+    while True:
+        pages, _ = simulate_pages(t)
+        if pages <= max_pages:
+            return t
+        candidates = []   # (score, kind, container, idx)
+        for job in t["experience"]:
+            if len(job["bullets"]) > 3:   # experience floor
+                for i, b in enumerate(job["bullets"]):
+                    candidates.append((score_item(b["tags"], jd_kw), job, i))
+        for proj in t["projects"]:
+            if len(proj["bullets"]) > 2:  # project floor
+                for i, b in enumerate(proj["bullets"]):
+                    candidates.append((score_item(b["tags"], jd_kw), proj, i))
+        if not candidates:
+            return t                      # nothing left to trim; accept overflow
+        score, container, idx = min(candidates, key=lambda c: c[0])
+        cut = container["bullets"].pop(idx)
+        name = container.get("org") or container.get("name")
+        t["trimmed"].append(f"{name}: {cut['text'][:60].strip()}... (score {score:.1f})")
+
+
 # ---------------------------------------------------------------------------
 # DOCX output (ATS-clean: single column, standard headings, no tables/graphics)
 # ---------------------------------------------------------------------------
@@ -310,7 +387,7 @@ def write_docx(t: dict, path: Path):
 
     style = doc.styles["Normal"]
     style.font.name = "Calibri"
-    style.font.size = Pt(10.5)
+    style.font.size = Pt(10)
 
     def para(text="", bold=False, size=None, space_after=2, italic=False,
              keep_next=False):
@@ -326,7 +403,7 @@ def write_docx(t: dict, path: Path):
     def heading(text):
         # keep_with_next prevents a heading stranded at a page bottom
         # while its content flows to the next page
-        p = para(text.upper(), bold=True, size=11.5, space_after=3,
+        p = para(text.upper(), bold=True, size=12, space_after=3,
                  keep_next=True)
         _hr(p)
         return p
@@ -339,7 +416,7 @@ def write_docx(t: dict, path: Path):
         p.add_run(re.sub(r"\s+", " ", text).strip())
 
     c = t["contact"]
-    name_p = para(c["name"], bold=True, size=17, space_after=1)
+    name_p = para(c["name"], bold=True, size=18, space_after=1)
     name_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     contact_p = para(
         f"{c['phone']} | {c['email']} | {c['linkedin']} | {c['website']} | {c['github']}",
@@ -375,7 +452,7 @@ def write_docx(t: dict, path: Path):
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.keep_with_next = True
-        p.add_run(f"{proj['name']} — {proj['label']}").bold = True
+        p.add_run(f"{proj['name']} - {proj['label']}").bold = True
         para(proj["dates"], italic=True, size=9.5, space_after=2, keep_next=True)
         for i, b in enumerate(proj["bullets"]):
             bullet(b["text"], keep_next=(i < len(proj["bullets"]) - 1))
@@ -384,9 +461,11 @@ def write_docx(t: dict, path: Path):
     e = t["education"]
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.keep_with_next = True
     p.add_run(f"{e['degree']}, {e['school']}").bold = True
-    para(e["date"], italic=True, size=9.5, space_after=2)
-    para("Relevant coursework: " + re.sub(r"\s+", " ", e["coursework"]).strip())
+    para(e["date"], italic=True, size=9.5, space_after=2, keep_next=True)
+    para("Relevant coursework: " + re.sub(r"\s+", " ", e["coursework"]).strip(),
+         keep_next=True)
     p = doc.add_paragraph()
     p.add_run("Certifications: ").bold = True
     p.add_run(re.sub(r"\s+", " ", e["certifications"]).strip())
@@ -463,6 +542,10 @@ def write_report(path: Path, jd_kw: dict, t: dict, resume_text: str,
         f.write("only add ones you can truthfully claim):\n")
         for kw, w in missing[:40]:
             f.write(f"  {kw}  (weight {w})\n")
+        pages, last = simulate_pages(t)
+        f.write(f"\nPAGE BUDGET: est. {pages} page(s); last page ~{100*last/PAGE_PT:.0f}% full\n")
+        for line in t.get("trimmed", []):
+            f.write(f"  auto-trimmed: {line}\n")
         f.write("\nCOVERED (top 30 by weight):\n")
         for kw, w in have[:30]:
             f.write(f"  {kw}\n")
@@ -503,6 +586,7 @@ def main():
     jd_kw = find_keywords(corpus, jd_text)
     master = yaml.safe_load(Path(args.master).read_text())
     t = tailor(master, jd_kw, args.role)
+    t = enforce_page_budget(t, jd_kw, master.get("max_pages", 2))
 
     outdir = Path(args.outdir)
     outdir.mkdir(exist_ok=True)

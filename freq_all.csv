@@ -1,0 +1,548 @@
+keyword,category,jd_count,pct_of_jds
+data engineer,data engineering,191,43.4
+python,programming languages,148,33.6
+scalable,concepts,146,33.2
+sql,programming languages,136,30.9
+analytics,analytics,133,30.2
+data pipeline,concepts,129,29.3
+data pipelines,concepts,119,27.0
+cloud,cloud platforms,104,23.6
+workflow,concepts,94,21.4
+insight,analytics,94,21.4
+reporting,analytics,89,20.2
+data engineering,data engineering,89,20.2
+api,concepts,85,19.3
+initiative,adaptability,79,18.0
+computer science,education,72,16.4
+data analyst,analytics,71,16.1
+architecture,concepts,71,16.1
+dashboard,visualization tools,70,15.9
+aws,cloud platforms,65,14.8
+efficiency,analytics,65,14.8
+c,programming languages,64,14.5
+etl,concepts,63,14.3
+leadership,soft skills,63,14.3
+collaboration,soft skills,63,14.3
+data quality,data governance,58,13.2
+snowflake,cloud data platforms,58,13.2
+spark,big data frameworks,56,12.7
+reliability,interpersonal,55,12.5
+communication skills,soft skills,55,12.5
+automation,data engineering,53,12.0
+agile,soft skills,51,11.6
+modeling,data science,51,11.6
+data products,concepts,50,11.4
+finance,financial services,48,10.9
+java,programming languages,47,10.7
+machine learning,data science,47,10.7
+go,programming languages,46,10.5
+ownership,interpersonal,46,10.5
+testing,data engineering,45,10.2
+airflow,orchestration tools,45,10.2
+azure,cloud platforms,45,10.2
+deployment,mlops,44,10.0
+cross-functional teams,teamwork,43,9.8
+compliance,data governance,43,9.8
+data science,data science,42,9.5
+metrics,analytics,42,9.5
+databricks,cloud data platforms,42,9.5
+pyspark,programming languages,40,9.1
+actionable insight,analytics,40,9.1
+data warehouse,concepts,38,8.6
+trends,analytics,37,8.4
+ci/cd,mlops,37,8.4
+integrity,interpersonal,36,8.2
+planning,organizational skills,36,8.2
+data analysis,analytics,33,7.5
+orchestration,orchestration tools,32,7.3
+documentation,soft skills,32,7.3
+dbt,transformation tools,32,7.3
+data modeling,concepts,30,6.8
+business intelligence,analytics,29,6.6
+visualization,visualization tools,29,6.6
+llm,data science,29,6.6
+data ingestion,concepts,28,6.4
+power bi,visualization tools,28,6.4
+business requirements,soft skills,27,6.1
+rest,concepts,27,6.1
+streaming,concepts,27,6.1
+flexibility,adaptability,24,5.5
+tableau,visualization tools,24,5.5
+data analytics,analytics,23,5.2
+scala,programming languages,23,5.2
+bachelor's degree,education,23,5.2
+problem-solving,analytical skills,22,5.0
+data architecture,concepts,22,5.0
+data governance,data governance,22,5.0
+r,programming languages,22,5.0
+statistics,education,22,5.0
+kafka,big data frameworks,22,5.0
+scalability,advanced concepts,22,5.0
+kubernetes,mlops,22,5.0
+elt,concepts,21,4.8
+github,data engineering,21,4.8
+distributed systems,concepts,21,4.8
+terraform,mlops,19,4.3
+attention to detail,soft skills,18,4.1
+data collection,concepts,18,4.1
+project management,soft skills,18,4.1
+generative ai,data science,18,4.1
+business stakeholders,teamwork,18,4.1
+devops,data engineering,18,4.1
+data integration,concepts,17,3.9
+apache spark,big data frameworks,17,3.9
+rest api,concepts,17,3.9
+data visualization,visualization tools,16,3.6
+gcp,cloud platforms,16,3.6
+verbal communication,core soft skills,16,3.6
+data management,data governance,16,3.6
+code review,data engineering,16,3.6
+s3,cloud services,16,3.6
+coaching,teamwork,16,3.6
+analytical skills,soft skills,15,3.4
+excel,visualization tools,15,3.4
+mathematics,education,15,3.4
+postgresql,databases,15,3.4
+data lake,concepts,14,3.2
+mentoring,soft skills,14,3.2
+oracle,databases,14,3.2
+google cloud,cloud platforms,14,3.2
+audit,data governance,13,3.0
+decision making,soft skills,13,3.0
+redshift,cloud data platforms,13,3.0
+data warehousing,concepts,13,3.0
+performance tuning,concepts,13,3.0
+azure data factory,cloud data platforms,13,3.0
+delta lake,concepts,13,3.0
+resilience,adaptability,13,3.0
+segment,analytics,13,3.0
+algorithms,concepts,13,3.0
+openai,python libraries,13,3.0
+bigquery,cloud data platforms,13,3.0
+information systems,education,12,2.7
+remote work,work style,12,2.7
+llms,data science,12,2.7
+hive,programming languages,12,2.7
+proactive,adaptability,12,2.7
+docker,mlops,12,2.7
+microservices,concepts,12,2.7
+problem solving,soft skills,11,2.5
+process improvement,supply chain & manufacturing,11,2.5
+data validation,data governance,11,2.5
+etl pipeline,concepts,11,2.5
+forecasting,analytics,11,2.5
+data transformation,concepts,11,2.5
+glue,cloud services,11,2.5
+data structures,concepts,11,2.5
+informatica,etl tools,11,2.5
+fast-paced environment,work style,10,2.3
+kpi,analytics,10,2.3
+version control,data engineering,10,2.3
+microsoft azure,cloud platforms,10,2.3
+data security,data governance,10,2.3
+containerization,mlops,10,2.3
+ai agents,genai & llm,10,2.3
+angular,programming languages,10,2.3
+scripting,programming languages,10,2.3
+looker,visualization tools,10,2.3
+fraud detection,data science,10,2.3
+self-starter,adaptability,9,2.0
+nosql,programming languages,9,2.0
+erp,supply chain & manufacturing,9,2.0
+git,data engineering,9,2.0
+metadata management,data governance,9,2.0
+engineering best practices,data engineering,9,2.0
+investment banking,financial services,9,2.0
+data privacy,data governance,9,2.0
+google cloud platform,cloud platforms,9,2.0
+accountability,interpersonal,9,2.0
+curiosity,analytical skills,9,2.0
+debugging,data engineering,9,2.0
+internet of things,supply chain & manufacturing,9,2.0
+lakehouse,concepts,8,1.8
+data extraction,concepts,8,1.8
+quantitative field,education,8,1.8
+statistical analysis,data science,8,1.8
+scrum,soft skills,8,1.8
+data lineage,data governance,8,1.8
+data steward,data governance,8,1.8
+fivetran,etl tools,8,1.8
+prefect,orchestration tools,8,1.8
+langchain,python libraries,8,1.8
+javascript,programming languages,8,1.8
+dynamodb,databases,8,1.8
+empathy,business knowledge,8,1.8
+responsible ai,genai & llm,7,1.6
+grafana,visualization tools,7,1.6
+sql server,databases,7,1.6
+rag,genai & llm,7,1.6
+distributed computing,concepts,7,1.6
+iceberg,concepts,7,1.6
+hadoop,big data frameworks,7,1.6
+technical leadership,leadership,7,1.6
+jira,soft skills,7,1.6
+dag,data engineering,7,1.6
+c#,programming languages,7,1.6
+team player,teamwork,7,1.6
+reconciliation,financial services,7,1.6
+impact-driven,data skills,7,1.6
+risk management,financial services,7,1.6
+fine-tuning,genai & llm,7,1.6
+agentic ai,genai & llm,7,1.6
+prompt engineering,genai & llm,7,1.6
+model evaluation,data science,7,1.6
+data mart,concepts,7,1.6
+graphql,concepts,7,1.6
+caching,concepts,7,1.6
+growth mindset,adaptability,7,1.6
+dagster,orchestration tools,7,1.6
+microsoft excel,visualization tools,6,1.4
+performance optimization,concepts,6,1.4
+teamwork,teamwork,6,1.4
+data quality framework,data governance,6,1.4
+written communication,core soft skills,6,1.4
+apache airflow,orchestration tools,6,1.4
+workflow automation,data engineering,6,1.4
+semantic layer,advanced concepts,6,1.4
+c++,programming languages,6,1.4
+react,programming languages,6,1.4
+linux,programming languages,6,1.4
+autonomous,adaptability,6,1.4
+system design,concepts,6,1.4
+flink,big data frameworks,6,1.4
+vector database,databases,6,1.4
+agile methodology,soft skills,5,1.1
+streamlit,visualization tools,5,1.1
+prioritization,organizational skills,5,1.1
+analytical thinking,soft skills,5,1.1
+critical thinking,soft skills,5,1.1
+aws redshift,cloud data platforms,5,1.1
+data-driven decision making,analytics,5,1.1
+apache iceberg,concepts,5,1.1
+sprint planning,work style,5,1.1
+query optimization,concepts,5,1.1
+azure synapse,cloud data platforms,5,1.1
+data catalog,data governance,5,1.1
+dataiku,etl tools,5,1.1
+statistical modeling,data science,5,1.1
+data ingestion pipeline,data engineering,5,1.1
+data profiling,data governance,5,1.1
+design patterns,concepts,5,1.1
+amazon web services,cloud platforms,5,1.1
+mlops,mlops,5,1.1
+data mining,data science,5,1.1
+quality control,supply chain & manufacturing,5,1.1
+json,concepts,5,1.1
+unix,programming languages,5,1.1
+database management,databases,5,1.1
+claude,genai & llm,5,1.1
+workflow orchestration,data engineering,5,1.1
+ethical judgment,interpersonal,5,1.1
+mongodb,databases,5,1.1
+interpersonal skills,core soft skills,4,0.9
+organizational skills,organizational skills,4,0.9
+workflow management,data engineering,4,0.9
+microsoft office,visualization tools,4,0.9
+portfolio management,financial services,4,0.9
+ad hoc analysis,analytics,4,0.9
+dashboard design,analytics,4,0.9
+teradata,databases,4,0.9
+large language models,data science,4,0.9
+wealth management,financial services,4,0.9
+ssis,etl tools,4,0.9
+dimensional modeling,concepts,4,0.9
+stakeholder management,soft skills,4,0.9
+dax,analytics,4,0.9
+knowledge graph,genai & llm,4,0.9
+predictive modeling,data science,4,0.9
+data cleaning,concepts,4,0.9
+typescript,programming languages,4,0.9
+continuous learning,adaptability,4,0.9
+hugging face,python libraries,4,0.9
+azure openai,genai & llm,4,0.9
+cloud computing,cloud platforms,4,0.9
+shell scripting,programming languages,4,0.9
+jenkins,mlops,4,0.9
+hdfs,big data frameworks,4,0.9
+node.js,programming languages,4,0.9
+rbac,data governance,4,0.9
+continuous integration,mlops,4,0.9
+backend development,concepts,4,0.9
+diversity and inclusion,interpersonal,4,0.9
+operations research,supply chain & manufacturing,4,0.9
+postgres,databases,4,0.9
+golang,programming languages,4,0.9
+api design,concepts,4,0.9
+event-driven architecture,concepts,4,0.9
+distributed teams,work style,3,0.7
+knowledge sharing,teamwork,3,0.7
+medallion architecture,advanced concepts,3,0.7
+sas,programming languages,3,0.7
+data storytelling,soft skills,3,0.7
+influencing without authority,leadership,3,0.7
+master's degree,education,3,0.7
+mysql,databases,3,0.7
+oltp,concepts,3,0.7
+data standards,data governance,3,0.7
+trustworthiness,interpersonal,3,0.7
+collibra,data governance,3,0.7
+data stewardship,data governance,3,0.7
+patient outcomes,healthcare,3,0.7
+root cause analysis,analytics,3,0.7
+work ethic,interpersonal,3,0.7
+pivot tables,analytics,3,0.7
+gitlab,data engineering,3,0.7
+report development,analytics,3,0.7
+self-directed,adaptability,3,0.7
+oop,concepts,3,0.7
+sap,supply chain & manufacturing,3,0.7
+github actions,mlops,3,0.7
+ai safety,genai & llm,3,0.7
+apache beam,big data frameworks,3,0.7
+clustering,data science,3,0.7
+gpt,data science,3,0.7
+sla,data engineering,3,0.7
+continuous deployment,mlops,3,0.7
+software development lifecycle,data engineering,3,0.7
+ruby,programming languages,3,0.7
+onboarding,teamwork,3,0.7
+rag pipeline,data science,3,0.7
+trino,big data frameworks,3,0.7
+presto,big data frameworks,3,0.7
+product analytics,analytics,3,0.7
+grpc,concepts,3,0.7
+quantitative analysis,financial services,3,0.7
+feature engineering,concepts,3,0.7
+product sense,business knowledge,3,0.7
+tensorflow,python libraries,3,0.7
+pytorch,python libraries,3,0.7
+ray,python libraries,3,0.7
+container orchestration,mlops,3,0.7
+prometheus,mlops,3,0.7
+requirements gathering,soft skills,2,0.5
+api integration,concepts,2,0.5
+pipeline orchestration,data engineering,2,0.5
+parquet,concepts,2,0.5
+columnar storage,concepts,2,0.5
+pandas,python libraries,2,0.5
+data lakehouse,concepts,2,0.5
+elasticsearch,databases,2,0.5
+data literacy,data skills,2,0.5
+medicaid,healthcare,2,0.5
+sigma,analytics,2,0.5
+detail-oriented,analytical skills,2,0.5
+public health,healthcare,2,0.5
+key performance indicators,analytics,2,0.5
+microsoft sql server,databases,2,0.5
+trend analysis,analytics,2,0.5
+table format,advanced concepts,2,0.5
+retrospectives,work style,2,0.5
+data migration,concepts,2,0.5
+unit testing,data engineering,2,0.5
+window functions,concepts,2,0.5
+cte,concepts,2,0.5
+monte carlo,data governance,2,0.5
+team collaboration,soft skills,2,0.5
+row-level security,data governance,2,0.5
+alation,data governance,2,0.5
+power query,analytics,2,0.5
+emr,cloud services,2,0.5
+sdlc,data engineering,2,0.5
+translating business requirements,business knowledge,2,0.5
+amazon redshift,cloud data platforms,2,0.5
+html,programming languages,2,0.5
+normalization,concepts,2,0.5
+gemini,genai & llm,2,0.5
+indexing,concepts,2,0.5
+xml,concepts,2,0.5
+full stack development,concepts,2,0.5
+css,programming languages,2,0.5
+computer vision,data science,2,0.5
+web development,concepts,2,0.5
+master data management,data governance,2,0.5
+neural networks,data science,2,0.5
+deep learning,data science,2,0.5
+sqlite,databases,2,0.5
+batch processing,concepts,2,0.5
+tokenization,genai & llm,2,0.5
+regulatory compliance,data governance,2,0.5
+ab initio,etl tools,2,0.5
+pub/sub,concepts,2,0.5
+data classification,data governance,2,0.5
+multimodal,genai & llm,2,0.5
+ccpa,data governance,2,0.5
+sox compliance,financial services,2,0.5
+predictive analytics,data science,2,0.5
+anomaly detection,data science,2,0.5
+capacity planning,supply chain & manufacturing,2,0.5
+negotiation,interpersonal,2,0.5
+estimation,organizational skills,2,0.5
+financial forecasting,financial services,2,0.5
+cross-functional collaboration,soft skills,2,0.5
+snowflake schema,concepts,2,0.5
+neo4j,databases,2,0.5
+revenue recognition,financial services,2,0.5
+rust,programming languages,2,0.5
+nlp,data science,2,0.5
+interoperability,healthcare,2,0.5
+digital twin,supply chain & manufacturing,2,0.5
+model deployment,mlops,2,0.5
+feature store,concepts,2,0.5
+a/b testing,data science,2,0.5
+redis,databases,2,0.5
+google cloud storage,cloud services,2,0.5
+mlflow,orchestration tools,2,0.5
+experiment tracking,mlops,2,0.5
+model serving,mlops,2,0.5
+argo,orchestration tools,2,0.5
+embeddings,genai & llm,2,0.5
+vertex ai,mlops,2,0.5
+cassandra,databases,2,0.5
+high availability,advanced concepts,2,0.5
+google bigquery,cloud data platforms,2,0.5
+iac,data engineering,2,0.5
+cost optimization,advanced concepts,2,0.5
+infrastructure as code,data engineering,2,0.5
+polars,python libraries,1,0.2
+aws sagemaker,cloud services,1,0.2
+lakehouse architecture,advanced concepts,1,0.2
+avro,concepts,1,0.2
+jupyter,python libraries,1,0.2
+orc,concepts,1,0.2
+epic,healthcare,1,0.2
+financial analysis,analytics,1,0.2
+six sigma,supply chain & manufacturing,1,0.2
+relationship building,teamwork,1,0.2
+multitasking,organizational skills,1,0.2
+quantitative research,financial services,1,0.2
+operational analytics,analytics,1,0.2
+on-time delivery,supply chain & manufacturing,1,0.2
+retrieval augmented generation,genai & llm,1,0.2
+apache kafka,big data frameworks,1,0.2
+pytest,python libraries,1,0.2
+matillion,etl tools,1,0.2
+aws glue,cloud services,1,0.2
+presentation skills,soft skills,1,0.2
+partner with stakeholders,teamwork,1,0.2
+dama,data governance,1,0.2
+dama-dmbok,data governance,1,0.2
+cdmp,data governance,1,0.2
+microsoft power bi,visualization tools,1,0.2
+fact tables,concepts,1,0.2
+azure data lake,cloud data platforms,1,0.2
+incremental loading,data engineering,1,0.2
+cdc,data engineering,1,0.2
+time travel,advanced concepts,1,0.2
+data fabric,concepts,1,0.2
+dbt cloud,transformation tools,1,0.2
+aws certification,certifications,1,0.2
+replicate,genai & llm,1,0.2
+role-based access control,data governance,1,0.2
+cohort analysis,analytics,1,0.2
+self-service analytics,analytics,1,0.2
+conversion rate,ecommerce/retail,1,0.2
+bitbucket,data engineering,1,0.2
+concept drift,mlops,1,0.2
+swift,programming languages,1,0.2
+csv,concepts,1,0.2
+google sheets,visualization tools,1,0.2
+customer satisfaction,ecommerce/retail,1,0.2
+hl7,healthcare,1,0.2
+ehr,healthcare,1,0.2
+fhir,healthcare,1,0.2
+time management,organizational skills,1,0.2
+matlab,programming languages,1,0.2
+microsoft dynamics,supply chain & manufacturing,1,0.2
+confluence,soft skills,1,0.2
+sap s/4hana,supply chain & manufacturing,1,0.2
+self-awareness,interpersonal,1,0.2
+natural language processing,data science,1,0.2
+talend,etl tools,1,0.2
+clinical trials,healthcare,1,0.2
+fast learner,adaptability,1,0.2
+operational risk,financial services,1,0.2
+logistic regression,data science,1,0.2
+decision trees,data science,1,0.2
+random forest,data science,1,0.2
+xgboost,python libraries,1,0.2
+dashboard development,analytics,1,0.2
+business understanding,business knowledge,1,0.2
+bash,programming languages,1,0.2
+numpy,python libraries,1,0.2
+mapreduce,big data frameworks,1,0.2
+column-level security,data governance,1,0.2
+data vault,concepts,1,0.2
+scd,advanced concepts,1,0.2
+gdpr,data governance,1,0.2
+model monitoring,mlops,1,0.2
+metabase,visualization tools,1,0.2
+data lineage tracking,data engineering,1,0.2
+product recommendations,ecommerce/retail,1,0.2
+executive communication,core soft skills,1,0.2
+api development,concepts,1,0.2
+html5,programming languages,1,0.2
+domain knowledge,business knowledge,1,0.2
+aml,financial services,1,0.2
+kyc,financial services,1,0.2
+ach,financial services,1,0.2
+p&l,financial services,1,0.2
+balance sheet,financial services,1,0.2
+sqoop,big data frameworks,1,0.2
+stress testing,financial services,1,0.2
+business analysis,business knowledge,1,0.2
+business acumen,soft skills,1,0.2
+google analytics,analytics,1,0.2
+data contracts,concepts,1,0.2
+data observability,data governance,1,0.2
+semantic search,genai & llm,1,0.2
+qdrant,genai & llm,1,0.2
+defect detection,supply chain & manufacturing,1,0.2
+object oriented programming,concepts,1,0.2
+continuous delivery,mlops,1,0.2
+great expectations,python libraries,1,0.2
+amplitude,analytics,1,0.2
+mixpanel,analytics,1,0.2
+heap,analytics,1,0.2
+cloud cost management,advanced concepts,1,0.2
+asking the right questions,data skills,1,0.2
+actuarial,financial services,1,0.2
+time series analysis,data science,1,0.2
+plotly,visualization tools,1,0.2
+vendor management,soft skills,1,0.2
+supply chain management,supply chain & manufacturing,1,0.2
+scada,supply chain & manufacturing,1,0.2
+biostatistics,healthcare,1,0.2
+apache superset,visualization tools,1,0.2
+funnel analysis,analytics,1,0.2
+superset,visualization tools,1,0.2
+security best practices,data governance,1,0.2
+reinforcement learning,data science,1,0.2
+comfortable with ambiguity,adaptability,1,0.2
+aws athena,cloud services,1,0.2
+modal,genai & llm,1,0.2
+foundation models,genai & llm,1,0.2
+exploratory data analysis,data science,1,0.2
+retention analysis,analytics,1,0.2
+roas,ecommerce/retail,1,0.2
+ctr,ecommerce/retail,1,0.2
+wandb,mlops,1,0.2
+kubeflow,orchestration tools,1,0.2
+frontend development,concepts,1,0.2
+tool use,genai & llm,1,0.2
+llmops,genai & llm,1,0.2
+insight generation,analytics,1,0.2
+aws rds,cloud services,1,0.2
+aws cloudwatch,cloud services,1,0.2
+serverless,advanced concepts,1,0.2
+backpressure,advanced concepts,1,0.2
+sensor data,supply chain & manufacturing,1,0.2
+data replication,concepts,1,0.2
+supabase,cloud data platforms,1,0.2
+unsupervised learning,data science,1,0.2
+scikit-learn,python libraries,1,0.2
+recommendation systems,data science,1,0.2
+point of sale,ecommerce/retail,1,0.2
+constructive feedback,interpersonal,1,0.2
+argocd,mlops,1,0.2
+customer focus,business knowledge,1,0.2
+functional programming,concepts,1,0.2

@@ -76,9 +76,14 @@ def load_corpus(data_dir: Path) -> dict[str, str]:
     return corpus
 
 
+NOISE = {"c", "r", "e", "go", "or", "ar", "rn", "pr", "ui", "os", "bi",
+         "gui", "lan", "flex", "art", "creative"}
+
 def keywords_in(text_l: str, corpus: dict) -> set:
     found = set()
     for kw in corpus:
+        if kw in NOISE:
+            continue
         if re.search(r"(?<![a-z0-9])" + re.escape(kw) + r"(?:s|es)?(?![a-z0-9])", text_l):
             found.add(kw)
     return found
@@ -172,15 +177,33 @@ def main():
           f"({len(corpus) - len(kw_docs)} corpus keywords never appeared)")
 
     # --- Output 2: candidate new keywords ---
-    # Exclude grams already in corpus (or contained within a corpus keyword)
-    corpus_set = set(corpus)
+    # Exclude grams already in corpus (or contained within a corpus keyword).
+    # Precomputed set lookups instead of per-gram regex sweeps: O(1) per gram
+    # (the regex version was ~2,300 searches per gram — minutes at 400+ JDs).
+    def norm(w):
+        return w[:-2] if w.endswith("es") else (w[:-1] if w.endswith("s") else w)
+    def variants(phrase):
+        ws = phrase.split()
+        return {phrase, " ".join(ws[:-1] + [norm(ws[-1])])} if ws else {phrase}
+    corpus_exact = set()
+    corpus_subphrases = set()        # every contiguous sub-phrase of every kw
+    for kw in corpus:
+        corpus_exact |= variants(kw)
+        ws = kw.split()
+        for i in range(len(ws)):
+            for j in range(i + 1, len(ws) + 1):
+                corpus_subphrases |= variants(" ".join(ws[i:j]))
     def is_new(gram):
-        if gram in corpus_set:
-            return False
-        # skip if a corpus keyword already covers this gram as a whole word
-        return not any(re.search(r"(?<![a-z0-9])" + re.escape(gram) + r"(?:s|es)?(?![a-z0-9])", kw)
-                       or re.search(r"(?<![a-z0-9])" + re.escape(kw) + r"(?:s|es)?(?![a-z0-9])", gram)
-                       for kw in corpus_set)
+        for v in variants(gram):
+            if v in corpus_exact or v in corpus_subphrases:
+                return False         # gram is (or sits inside) a corpus keyword
+        ws = gram.split()            # does the gram contain a corpus keyword?
+        for i in range(len(ws)):
+            for j in range(i + 1, len(ws) + 1):
+                for v in variants(" ".join(ws[i:j])):
+                    if v in corpus_exact:
+                        return False
+        return True
 
     candidates = [(g, c) for g, c in candidate_docs.most_common()
                   if c >= args.min_jds and is_new(g)]

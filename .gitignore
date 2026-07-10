@@ -14,6 +14,7 @@ harvested_bullets*.md
 # personal ops docs — internal strategy, not for the public repo
 SYSTEM_OVERVIEW.md
 DAILY_WORKFLOW.md
+BULLET_BANK_LIST.md
 
 # python
 __pycache__/
